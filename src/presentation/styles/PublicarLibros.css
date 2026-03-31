@@ -1,0 +1,202 @@
+/* --- Contenedor Principal --- */
+.publicar-container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.header-blue {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.header-blue h2 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+.header-blue p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.form-content {
+  padding: 25px;
+}
+
+/* --- Mensajes de estado --- */
+.success-message, .error-message {
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: slideDown 0.3s ease;
+}
+
+.success-message { background: #e8f5e9; color: #2e7d32; }
+.error-message { background: #ffebee; color: #c62828; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Secciones y Etiquetas --- */
+.form-section {
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+}
+
+.form-section label {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #444;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* === SOLUCIÓN IMAGEN: Control total del tamaño === */
+.upload-box {
+  border: 2px dashed #6c5ce7;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f9f9ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-height: 200px;
+  max-height: 300px; /* Evita que crezca como en la foto */
+  overflow: hidden;
+}
+/* --- Agrega esto debajo de .upload-box --- */
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column; /* Pone la cámara arriba y el texto abajo */
+  align-items: center;    /* Centra horizontalmente */
+  justify-content: center; /* Centra verticalmente */
+  color: #6c5ce7;         /* Color morado para que combine con el borde */
+}
+
+.upload-placeholder span {
+  /* Aquí es donde editas el tamaño de la cámara 📷 */
+  font-size: 60px; 
+  margin-bottom: 10px; /* Espacio entre el icono y el texto */
+  display: block;
+}
+
+.upload-placeholder p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.upload-box:hover {
+  border-color: #1a237e;
+  background: #f5f5ff;
+}
+
+.img-preview-clickable {
+  max-width: 100%;
+  max-height: 260px; /* Límite estricto para que no se salga */
+  object-fit: contain; /* Mantiene la proporción sin estirarse */
+  border-radius: 10px;
+}
+
+/* === FORMULARIO: Grid y Inputs === */
+.grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.input-group label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  width: 100%;
+  box-sizing: border-box; /* Para que el padding no ensanche el input */
+}
+
+/* === SOLUCIÓN TEXTAREA: Asegurar que reciba clics === */
+.input-group textarea {
+  min-height: 100px;
+  resize: vertical;
+  position: relative;
+  z-index: 5; /* Lo trae al frente para que puedas escribir */
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: #1a237e;
+  box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+
+/* === SOLUCIÓN BOTÓN: Tamaño y Posición === */
+.publish-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center; /* Centra el botón horizontalmente */
+}
+
+.btn-publish-final {
+  width: 100%; /* Ocupa el ancho disponible */
+  max-width: 500px; /* Pero con un límite para que no se vea deforme */
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn-publish-final.disabled {
+  background: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.btn-publish-final.ready {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+}
+
+.btn-publish-final.ready:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(26, 35, 126, 0.4);
+}

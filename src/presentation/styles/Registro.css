@@ -1,0 +1,178 @@
+/* Registro.css - Estilos exclusivos para la vista de Registro */
+
+.registro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 12, 41, 0.6); /* Fondo oscuro con transparencia */
+  backdrop-filter: blur(12px); /* Desenfoque de fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+  animation: fadeInRegistro 0.4s ease-out;
+}
+
+.registro-glass-card {
+  background: rgba(255, 255, 255, 0.98);
+  width: 90%;
+  max-width: 420px;
+  padding: 45px 40px;
+  border-radius: 30px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.registro-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #f1f2f6;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-close-btn:hover {
+  background: #ff4d4d;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.registro-header h2 {
+  color: #1a237e;
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.registro-header p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.registro-header p span {
+  color: #6c5ce7;
+  font-weight: bold;
+}
+
+/* Formulario Moderno */
+.registro-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.registro-input-box {
+  position: relative;
+  width: 100%;
+}
+
+.registro-input-box input {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 1rem;
+  border: none;
+  border-bottom: 2px solid #e0e0e0;
+  outline: none;
+  background: transparent;
+  transition: 0.3s;
+  color: #333;
+}
+
+.registro-input-box label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  color: #999;
+  pointer-events: none;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+/* Animación de los labels al escribir */
+.registro-input-box input:focus ~ label,
+.registro-input-box input:valid ~ label,
+.registro-input-box input:not(:placeholder-shown) ~ label {
+  top: -18px;
+  font-size: 0.8rem;
+  color: #6c5ce7;
+  font-weight: bold;
+}
+
+.registro-input-box input:focus {
+  border-bottom: 2px solid #6c5ce7;
+}
+
+/* Estilo para el campo de zona con placeholder */
+.zona-input::placeholder {
+  color: #ccc;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.zona-input:focus::placeholder {
+  opacity: 1;
+}
+
+/* Botón de acción principal */
+.registro-main-btn {
+  background: linear-gradient(135deg, #6c5ce7, #8e7dff);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.registro-main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(108, 92, 231, 0.4);
+}
+
+.registro-footer-text {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 15px;
+}
+
+.registro-footer-text span {
+  color: #6c5ce7;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Animaciones */
+@keyframes fadeInRegistro {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Adaptación móvil */
+@media (max-width: 450px) {
+  .registro-glass-card {
+    padding: 30px 20px;
+  }
+  .registro-header h2 {
+    font-size: 1.7rem;
+  }
+}

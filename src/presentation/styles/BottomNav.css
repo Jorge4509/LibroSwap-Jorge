@@ -1,0 +1,65 @@
+.top-navigation-bar {
+  position: sticky;
+  top: 70px; /* 👈 Baja esto para que no tape el logo de arriba */
+  width: 100%;
+  background-color: #8c8cf9;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+.nav-container-horizontal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-main-group {
+  display: flex;
+  gap: 15px; /* Espacio entre botones */
+}
+
+.nav-btn {
+  /* 🪄 Esto quita el estilo gris de "botón viejo" */
+  background: transparent;
+  border: none;
+  outline: none;
+  
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ✨ Cuando el botón está activo, se pone blanco con letras moradas */
+.nav-btn.active {
+  background: white;
+  color: #8c8cf9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+/* BottomNav.css */
+
+.nav-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(1); /* Lo pone un poco gris */
+}
+
+.nav-btn.disabled:hover {
+  background: transparent;
+  transform: none;
+}
